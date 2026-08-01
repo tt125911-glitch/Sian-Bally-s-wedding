@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>林俊賢 & 蘇育萱 婚禮邀請函 | Wedding Invitation</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Noto+Serif+TC:wght@400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #FAF6F0;
+            --card-bg: #FFFFFF;
+            --primary-color: #7A5C47;
+            --accent-gold: #C5A059;
+            --accent-rose: #D8A49B;
+            --text-dark: #3A3532;
+            --text-muted: #7A726C;
+            --blush-pink: #F7EDE9;
+            --border-color: #E6DCD3;
+            --shadow: 0 10px 30px rgba(122, 92, 71, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #ECE7E1;
+            font-family: 'Noto Serif TC', serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .mobile-wrapper {
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 10% 10%, rgba(226, 180, 189, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 90% 85%, rgba(197, 160, 89, 0.12) 0%, transparent 40%);
+            min-height: 100vh;
+            box-shadow: 0 0 30px rgba(0,0,0,0.12);
+            position: relative;
+            overflow-x: hidden;
+            padding-bottom: 60px;
+        }
+
+        .font-cursive { font-family: 'Great Vibes', cursive; }
+        .font-english { font-family: 'Cinzel', serif; }
+
+        .hero {
+            position: relative;
+            text-align: center;
+            padding: 45px 22px 25px 22px;
+        }
+
+        .hero-subtitle {
+            font-size: 2.2rem;
+            color: var(--accent-gold);
+            margin-bottom: 4px;
+        }
+
+        .hero-title {
+            font-size: 1.35rem;
+            letter-spacing: 3px;
+            color: var(--primary-color);
+            margin-bottom: 22px;
+            font-weight: 600;
+        }
+
+        .hero-img-box {
+            position: relative;
+            width: 100%;
+            border-radius: 200px 200px 24px 24px;
+            overflow: hidden;
+            box-shadow: 0 12px 35px rgba(122, 92, 71, 0.15);
+            border: 6px solid #FFF;
+            background: #EFE8E1;
+            min-height: 350px;
+        }
+
+        .hero-img-box img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .hero-date-badge {
+            margin-top: 22px;
+            display: inline-block;
+            padding: 8px 26px;
+            background: #FFF;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 1.5px;
+        }
+
+        .section {
+            padding: 25px 22px;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title-en {
+            font-size: 0.82rem;
+            letter-spacing: 3px;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+        }
+
+        .section-title-zh {
+            font-size: 1.35rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .message-card, .calendar-card, .venue-card {
+            background: var(--card-bg);
+            padding: 28px 20px;
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            border: 1px solid var(--border-color);
+            margin-bottom: 22px;
+        }
+
+        .message-text {
+            font-size: 0.98rem;
+            color: var(--text-dark);
+            line-height: 2.1;
+        }
+
+        .couple-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        .person-card {
+            text-align: center;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .avatar-box {
+            width: 82px;
+            height: 82px;
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-rose));
+            box-shadow: 0 4px 12px rgba(197, 160, 89, 0.2);
+            margin-bottom: 10px;
+        }
+
+        .avatar-box img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #FAF6F0;
+        }
+
+        .person-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        .ig-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            background: linear-gradient(45deg, #f09433 0%, #dc2743 50%, #bc1888 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .day-name { font-weight: 600; color: var(--accent-gold); font-size: 0.8rem; }
+        .date-cell { padding: 8px 0; font-size: 0.9rem; position: relative; }
+        .date-cell.muted { color: #DDD; }
+
+        .date-cell.wedding-day {
+            color: #FFF; font-weight: 700; z-index: 1;
+        }
+        .date-cell.wedding-day::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 32px; height: 32px;
+            background-color: var(--accent-gold);
+            border-radius: 50%;
+            z-index: -1;
+            animation: pulse-ring 1.8s infinite;
+        }
+
+        .time-box {
+            display: flex;
+            align-items: center;
+            background: var(--blush-pink);
+            padding: 12px 18px;
+            border-radius: 12px;
+            gap: 15px;
+            margin-top: 12px;
+            text-align: left;
+        }
+
+        .family-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .family-card {
+            background: var(--card-bg);
+            padding: 20px 15px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .family-role-title {
+            font-size: 0.95rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+            margin-bottom: 10px;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 6px;
+        }
+
+        .btn-primary {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--primary-color), #5C4333);
+            color: #FFF;
+            padding: 12px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            aspect-ratio: 3/4;
+            background: #EAE3DC;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%; height: 100%; object-fit: cover;
+        }
+
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.6); }
+            70% { box-shadow: 0 0 0 10px rgba(197, 160, 89, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0); }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-wrapper">
+        <header class="hero">
+            <div class="font-cursive hero-subtitle">You & Me Forever</div>
+            <h1 class="hero-title font-english">LIN & SU WEDDING</h1>
+            <div class="hero-img-box">
+                <img id="coverPhoto" src="" alt="婚禮主視覺">
+            </div>
+            <div class="hero-date-badge font-english" id="weddingDateBadge">
+                2026 . 10 . 11 SUNDAY
+            </div>
+        </header>
+
+        <section class="section">
+            <div class="message-card">
+                <div class="font-cursive" style="font-size: 2.2rem; color: var(--accent-gold);">Save Our Date</div>
+                <p class="message-text">
+                    誠摯邀請您參與我們的喜悅！<br>
+                    在這特別的日子裡，誠心希望有您的陪伴與祝福，<br>
+                    見證我們攜手步入人生新階段的幸福時刻。
+                </p>
+
+                <div class="couple-container">
+                    <div class="person-card">
+                        <div class="avatar-box"><img id="groomAvatar" src="" alt="新郎頭像"></div>
+                        <div class="person-name" id="groomName">新郎</div>
+                        <a id="groomIg" href="#" target="_blank" class="ig-btn"><i class="fa-brands fa-instagram"></i> 新郎 IG</a>
+                    </div>
+                    <div class="person-card">
+                        <div class="avatar-box"><img id="brideAvatar" src="" alt="新娘頭像"></div>
+                        <div class="person-name" id="brideName">新娘</div>
+                        <a id="brideIg" href="#" target="_blank" class="ig-btn"><i class="fa-brands fa-instagram"></i> 新娘 IG</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calendar -->
+            <div class="calendar-card">
+                <div class="section-title-en font-english">Wedding Date</div>
+                <div class="section-title-zh" id="weddingDateText">2026 年 10 月 11 日</div>
+                
+                <div class="calendar-grid">
+                    <div class="day-name">日</div><div class="day-name">一</div><div class="day-name">二</div><div class="day-name">三</div><div class="day-name">四</div><div class="day-name">五</div><div class="day-name">六</div>
+                    <div class="date-cell muted">27</div><div class="date-cell muted">28</div><div class="date-cell muted">29</div><div class="date-cell muted">30</div><div class="date-cell">1</div><div class="date-cell">2</div><div class="date-cell">3</div>
+                    <div class="date-cell">4</div><div class="date-cell">5</div><div class="date-cell">6</div><div class="date-cell">7</div><div class="date-cell">8</div><div class="date-cell">9</div><div class="date-cell">10</div>
+                    <div class="date-cell wedding-day">11</div><div class="date-cell">12</div><div class="date-cell">13</div><div class="date-cell">14</div><div class="date-cell">15</div><div class="date-cell">16</div><div class="date-cell">17</div>
+                    <div class="date-cell">18</div><div class="date-cell">19</div><div class="date-cell">20</div><div class="date-cell">21</div><div class="date-cell">22</div><div class="date-cell">23</div><div class="date-cell">24</div>
+                    <div class="date-cell">25</div><div class="date-cell">26</div><div class="date-cell">27</div><div class="date-cell">28</div><div class="date-cell">29</div><div class="date-cell">30</div><div class="date-cell">31</div>
+                </div>
+
+                <div class="time-box">
+                    <i class="fa-regular fa-clock" style="font-size:1.3rem; color:var(--primary-color);"></i>
+                    <div>
+                        <div style="font-size:0.8rem; color:var(--text-muted);">賓客入席時間</div>
+                        <div style="font-weight:700; color:var(--primary-color);" id="entryTime">11 : 40 - 11 : 59</div>
+                    </div>
+                </div>
+                <div class="time-box">
+                    <i class="fa-solid fa-champagne-glasses" style="font-size:1.3rem; color:var(--primary-color);"></i>
+                    <div>
+                        <div style="font-size:0.8rem; color:var(--text-muted);">喜宴開宴時間</div>
+                        <div style="font-weight:700; color:var(--primary-color);" id="startTime">12 : 00 正式開宴</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hosts -->
+            <div class="family-grid">
+                <div class="family-card">
+                    <div class="family-role-title">男方家長</div>
+                    <p style="font-size:0.85rem; color:#777;">新郎：<strong id="groomNameCard" style="color:#333;"></strong></p>
+                    <p style="font-size:0.85rem; color:#777;">父親：<strong id="groomFather" style="color:#333;"></strong></p>
+                    <p style="font-size:0.85rem; color:#777;">母親：<strong id="groomMother" style="color:#333;"></strong></p>
+                </div>
+                <div class="family-card">
+                    <div class="family-role-title">女方家長</div>
+                    <p style="font-size:0.85rem; color:#777;">新娘：<strong id="brideNameCard" style="color:#333;"></strong></p>
+                    <p style="font-size:0.85rem; color:#777;">父親：<strong id="brideFather" style="color:#333;"></strong></p>
+                    <p style="font-size:0.85rem; color:#777;">母親：<strong id="brideMother" style="color:#333;"></strong></p>
+                </div>
+            </div>
+
+            <!-- Location -->
+            <div class="venue-card">
+                <div class="section-title-en font-english">Location</div>
+                <h3 style="color:var(--primary-color); margin: 5px 0 10px;" id="venueName">好運來洲際宴展中心</h3>
+                <p style="font-size:0.9rem;" id="venueAddress">406 臺中市北屯區四民里崇德路三段 833 號</p>
+                <a id="mapUrl" href="#" target="_blank" class="btn-primary">
+                    <i class="fa-solid fa-map-location-dot"></i> 開啟 Google Maps 導航
+                </a>
+            </div>
+
+            <!-- Gallery -->
+            <div class="section-header" style="margin-top: 30px;">
+                <div class="section-title-en font-english">Gallery</div>
+                <div class="section-title-zh">婚紗寫真展示</div>
+            </div>
+            <div class="gallery-grid" id="galleryContainer"></div>
+        </section>
+
+        <footer class="footer">
+            <p class="font-cursive" style="font-size: 1.8rem; color: var(--accent-gold);">Better Together</p>
+            <p>期待與您相見！</p>
+        </footer>
+    </div>
+
+    <!-- JS Fetch Backend Data -->
+    <script>
+        async function loadWeddingData() {
+            try {
+                const res = await fetch('/api/wedding-info');
+                const data = await res.json();
+
+                if (data.coverPhoto) document.getElementById('coverPhoto').src = data.coverPhoto;
+                if (data.groomAvatar) document.getElementById('groomAvatar').src = data.groomAvatar;
+                if (data.brideAvatar) document.getElementById('brideAvatar').src = data.brideAvatar;
+
+                document.getElementById('groomName').innerText = data.groomName || '林俊賢';
+                document.getElementById('brideName').innerText = data.brideName || '蘇育萱';
+                document.getElementById('groomNameCard').innerText = data.groomName || '林俊賢';
+                document.getElementById('brideNameCard').innerText = data.brideName || '蘇育萱';
+
+                document.getElementById('groomFather').innerText = data.groomFather || '林正榮';
+                document.getElementById('groomMother').innerText = data.groomMother || '李蓉蓉';
+                document.getElementById('brideFather').innerText = data.brideFather || '蘇文清';
+                document.getElementById('brideMother').innerText = data.brideMother || '陳慧敏';
+
+                if (data.groomIg) document.getElementById('groomIg').href = data.groomIg;
+                if (data.brideIg) document.getElementById('brideIg').href = data.brideIg;
+
+                if (data.weddingDate) {
+                    document.getElementById('weddingDateBadge').innerText = data.weddingDate;
+                    document.getElementById('weddingDateText').innerText = data.weddingDate;
+                }
+                if (data.entryTime) document.getElementById('entryTime').innerText = data.entryTime;
+                if (data.startTime) document.getElementById('startTime').innerText = data.startTime;
+
+                if (data.venueName) document.getElementById('venueName').innerText = data.venueName;
+                if (data.venueAddress) document.getElementById('venueAddress').innerText = data.venueAddress;
+                if (data.mapUrl) document.getElementById('mapUrl').href = data.mapUrl;
+
+                // Render Gallery
+                const galleryContainer = document.getElementById('galleryContainer');
+                galleryContainer.innerHTML = '';
+                if (data.gallery && data.gallery.length > 0) {
+                    data.gallery.forEach(url => {
+                        const div = document.createElement('div');
+                        div.className = 'gallery-item';
+                        div.innerHTML = `<img src="${url}" alt="婚紗照">`;
+                        galleryContainer.appendChild(div);
+                    });
+                }
+            } catch (err) {
+                console.error('資料讀取失敗：', err);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadWeddingData);
+    </script>
+</body>
+</html>

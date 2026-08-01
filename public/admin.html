@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>婚禮喜帖 - 管理員後台</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #F4F6F8; padding: 20px; display: flex; justify-content: center; }
+        .admin-box { background: #FFF; padding: 25px; border-radius: 16px; width: 100%; max-width: 520px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        h2 { border-bottom: 2px solid #7A5C47; padding-bottom: 10px; color: #7A5C47; font-size: 1.3rem; margin-bottom: 20px; }
+        .card { background: #FAF6F0; padding: 18px; border-radius: 12px; margin-bottom: 20px; border: 1px solid #E6DCD3; }
+        .card h3 { font-size: 1.05rem; color: #7A5C47; margin-bottom: 12px; }
+        .form-group { margin-bottom: 14px; }
+        label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.88rem; color: #444; }
+        input[type="text"], input[type="file"] { width: 100%; padding: 10px; border: 1px solid #CCC; border-radius: 8px; font-size: 0.9rem; background: #FFF; }
+        button { background: #7A5C47; color: white; padding: 11px 15px; border: none; border-radius: 25px; cursor: pointer; font-weight: bold; width: 100%; font-size: 0.9rem; margin-top: 6px; transition: background 0.2s; }
+        button:hover { background: #5C4333; }
+        .status-msg { font-size: 0.82rem; color: #28a745; margin-top: 4px; display: none; }
+    </style>
+</head>
+<body>
+    <div class="admin-box">
+        <h2><i class="fa-solid fa-gear"></i> 喜帖網站後台管理系統</h2>
+        
+        <!-- Upload Images Section -->
+        <div class="card">
+            <h3><i class="fa-solid fa-image"></i> 1. 上傳與更換照片</h3>
+            
+            <div class="form-group">
+                <label>首頁大圖 (Cover Image)</label>
+                <input type="file" id="coverPhotoFile" accept="image/*">
+                <button onclick="uploadSingle('coverPhoto', 'coverPhotoFile')">上傳首頁大圖</button>
+            </div>
+
+            <div class="form-group">
+                <label>新郎圓形頭像 (Groom Avatar)</label>
+                <input type="file" id="groomAvatarFile" accept="image/*">
+                <button onclick="uploadSingle('groomAvatar', 'groomAvatarFile')">上傳新郎頭像</button>
+            </div>
+
+            <div class="form-group">
+                <label>新娘圓形頭像 (Bride Avatar)</label>
+                <input type="file" id="brideAvatarFile" accept="image/*">
+                <button onclick="uploadSingle('brideAvatar', 'brideAvatarFile')">上傳新娘頭像</button>
+            </div>
+
+            <div class="form-group">
+                <label>新增婚紗照 (Gallery - 可一次選多張)</label>
+                <input type="file" id="galleryFiles" accept="image/*" multiple>
+                <button onclick="uploadGallery()">批次新增婚紗照</button>
+            </div>
+        </div>
+
+        <!-- Text Info Section -->
+        <div class="card">
+            <h3><i class="fa-solid fa-pen-to-square"></i> 2. 修改基本文字資料</h3>
+            
+            <div class="form-group"><label>新郎姓名</label><input type="text" id="groomName"></div>
+            <div class="form-group"><label>新郎父親</label><input type="text" id="groomFather"></div>
+            <div class="form-group"><label>新郎母親</label><input type="text" id="groomMother"></div>
+            
+            <div class="form-group"><label>新娘姓名</label><input type="text" id="brideName"></div>
+            <div class="form-group"><label>新娘父親</label><input type="text" id="brideFather"></div>
+            <div class="form-group"><label>新娘母親</label><input type="text" id="brideMother"></div>
+
+            <div class="form-group"><label>婚禮日期</label><input type="text" id="weddingDate"></div>
+            <div class="form-group"><label>入席時間</label><input type="text" id="entryTime"></div>
+            <div class="form-group"><label>開宴時間</label><input type="text" id="startTime"></div>
+
+            <div class="form-group"><label>宴客地點名稱</label><input type="text" id="venueName"></div>
+            <div class="form-group"><label>宴客地點地址</label><input type="text" id="venueAddress"></div>
+            <div class="form-group"><label>Google Map 導航網址</label><input type="text" id="mapUrl"></div>
+
+            <button onclick="saveTextData()"><i class="fa-solid fa-floppy-disk"></i> 儲存所有文字修改</button>
+        </div>
+    </div>
+
+    <script>
+        async function loadCurrentInfo() {
+            try {
+                const res = await fetch('/api/wedding-info');
+                const data = await res.json();
+                
+                document.getElementById('groomName').value = data.groomName || '';
+                document.getElementById('groomFather').value = data.groomFather || '';
+                document.getElementById('groomMother').value = data.groomMother || '';
+                
+                document.getElementById('brideName').value = data.brideName || '';
+                document.getElementById('brideFather').value = data.brideFather || '';
+                document.getElementById('brideMother').value = data.brideMother || '';
+
+                document.getElementById('weddingDate').value = data.weddingDate || '';
+                document.getElementById('entryTime').value = data.entryTime || '';
+                document.getElementById('startTime').value = data.startTime || '';
+
+                document.getElementById('venueName').value = data.venueName || '';
+                document.getElementById('venueAddress').value = data.venueAddress || '';
+                document.getElementById('mapUrl').value = data.mapUrl || '';
+            } catch (err) {
+                console.error('後台讀取失敗:', err);
+            }
+        }
+
+        async function uploadSingle(type, fileInputId) {
+            const fileInput = document.getElementById(fileInputId);
+            if (!fileInput.files[0]) return alert('請先選擇圖片檔案！');
+
+            const formData = new FormData();
+            formData.append('image', fileInput.files[0]);
+            formData.append('type', type);
+
+            try {
+                const res = await fetch('/api/admin/upload-single', { method: 'POST', body: formData });
+                const result = await res.json();
+                alert(result.message || '上傳成功！');
+                fileInput.value = '';
+            } catch (err) {
+                alert('上傳失敗，請重試');
+            }
+        }
+
+        async function uploadGallery() {
+            const fileInput = document.getElementById('galleryFiles');
+            if (fileInput.files.length === 0) return alert('請選擇至少一張圖片！');
+
+            const formData = new FormData();
+            for (let file of fileInput.files) {
+                formData.append('images', file);
+            }
+
+            try {
+                const res = await fetch('/api/admin/upload-gallery', { method: 'POST', body: formData });
+                const result = await res.json();
+                alert(result.message || '相簿照片新增成功！');
+                fileInput.value = '';
+            } catch (err) {
+                alert('上傳失敗，請重試');
+            }
+        }
+
+        async function saveTextData() {
+            const body = {
+                groomName: document.getElementById('groomName').value,
+                groomFather: document.getElementById('groomFather').value,
+                groomMother: document.getElementById('groomMother').value,
+                brideName: document.getElementById('brideName').value,
+                brideFather: document.getElementById('brideFather').value,
+                brideMother: document.getElementById('brideMother').value,
+                weddingDate: document.getElementById('weddingDate').value,
+                entryTime: document.getElementById('entryTime').value,
+                startTime: document.getElementById('startTime').value,
+                venueName: document.getElementById('venueName').value,
+                venueAddress: document.getElementById('venueAddress').value,
+                mapUrl: document.getElementById('mapUrl').value
+            };
+
+            try {
+                const res = await fetch('/api/admin/update-text', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+                const result = await res.json();
+                alert(result.message || '文字修改已儲存！');
+            } catch (err) {
+                alert('儲存失敗，請重試');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadCurrentInfo);
+    </script>
+</body>
+</html>
